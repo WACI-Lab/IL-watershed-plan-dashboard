@@ -1,0 +1,23 @@
+#illinois-portfolio-map h1{font-size:24px}
+#illinois-portfolio-map .subtitle{margin-bottom:10px}
+#illinois-portfolio-map .controls{margin:8px 0}
+#illinois-portfolio-map .compact-note{margin:8px 0;padding:0;border:0;font-size:13px;color:#52616d}
+#illinois-portfolio-map .compact-note summary{font-weight:400}
+#illinois-portfolio-map .record{padding-top:8px;margin-top:12px}
+#illinois-portfolio-map .record details{font-size:14px;margin-top:8px;padding-top:8px}
+#illinois-portfolio-map .heading{font-size:17px;margin:8px 0}
+#illinois-portfolio-map .label{margin-top:8px}
+#illinois-portfolio-map .quick-money{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:14px}
+#illinois-portfolio-map .quick-money span{min-width:140px}
+#illinois-portfolio-map .ipm-huc{stroke:#7796aa;stroke-width:.35;vector-effect:non-scaling-stroke;cursor:pointer}
+#illinois-portfolio-map .ipm-huc:hover{stroke:#213b4a;stroke-width:1.4}
+#illinois-portfolio-map .plan-outline-only{fill:none!important;stroke:#647989!important;stroke-width:.7!important}
+#illinois-portfolio-map .plan-outline-only.is-selected{stroke:#155c8c!important;stroke-width:2!important}
+#illinois-portfolio-map .detail-wrap{padding:16px}
+#illinois-portfolio-map .toggles{margin:8px 0}
+#illinois-portfolio-map #background-description{font-size:13px;color:#52616d;margin:5px 0}
+#illinois-portfolio-map .controls:has(#program-view){grid-template-columns:1fr 1fr 1fr}
+@media(max-width:780px){#illinois-portfolio-map .controls:has(#program-view){grid-template-columns:1fr}}
+#illinois-portfolio-map .plan-outline-only[data-program="319"]{stroke:#d97836!important}
+#illinois-portfolio-map .plan-outline-only[data-program="604"]{stroke:#198276!important}
+#illinois-portfolio-map .plan-outline-only[data-program="both"]{stroke:#8055a5!important}
