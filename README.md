@@ -4,7 +4,9 @@ Prepared locally for WACI Lab review. **Not uploaded or published.**
 
 ## Open the map
 
-Download `docs/index.html` and open it in desktop Chrome or Edge. The map is self-contained. External source links require internet. Mobile attachment previews may not execute HTML; the current large file has not been optimized for mobile hosting.
+Download `docs/index.html` and open it in a current desktop Chrome or Edge (native gzip DecompressionStream support required). The map is self-contained. External source links require internet. Mobile attachment previews may not execute HTML; local desktop performance tests are not validation on real mobile devices.
+
+Local performance update, 2026-12-06: embedded data uses lossless gzip; HUC12 and impaired-water paths are materialized only when their background is first selected, then retained for reuse. No record, coordinate/path detail, or metric was removed. This local update has not been pushed to GitHub.
 
 ## Rebuild
 

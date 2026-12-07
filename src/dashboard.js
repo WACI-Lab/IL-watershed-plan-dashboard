@@ -18,7 +18,7 @@ const oldDraw=draw;
 const rawShowCounty=showCounty;
 let selectedCounty=null;
 showCounty=function(d){selectedCounty=d;if(layer.value!=='counties'){rawShowCounty(d);return;}const c=d.properties.BASENAME,ids=DATA.county_projects[c]||[];detail.innerHTML=`<div class="heading">${esc(c)} County</div>${field('Projects without a plan link',ids.length)}`+(ids.length?`<label>Project list<select id="county-project">${ids.map(id=>{const p=DATA.project_records[id];return `<option value="${esc(id)}">${esc(p.title)} (${p.year||'year unreported'}) — ${esc(formatCode(p.project_code))}</option>`}).join('')}</select></label><div id="county-project-detail"></div>`:'<p>No matching project records in the reviewed data.</p>');if(ids.length){const paint=()=>{$('county-project-detail').innerHTML=projectHtml(DATA.project_records[$('county-project').value])};$('county-project').onchange=paint;paint();}};
-draw=function(){const k=metric.value,water=k==='impaired',huc=k==='n_export';$('impaired-toggle').checked=water;oldDraw();filterBox.hidden=!water;
+draw=function(){const k=metric.value,water=k==='impaired',huc=k==='n_export';if(water)materialize(waterPaths);if(huc)materialize(hucPaths);$('impaired-toggle').checked=water;oldDraw();filterBox.hidden=!water;
  $('plan-picker').parentElement.hidden=layer.value!=='plan-projects';
  const outline=k!=='none'||layer.value!=='plan-projects';planPaths.forEach(({el})=>{el.classList.toggle('plan-outline-only',outline);el.style.pointerEvents=huc?'stroke':'all'});
  if(water||huc||k==='p_export')countyPaths.forEach(({el})=>el.setAttribute('fill','#f4f6f7'));
@@ -31,6 +31,7 @@ draw=function(){const k=metric.value,water=k==='impaired',huc=k==='n_export';$('
  $('water-filter-label').hidden=!water;
 };
 // Existing event listeners call the original draw reference; follow them with compact styling.
+for(const id of ['ipm-metric','bmp-practice','bmp-year','county-labels','impaired-toggle','water-filter'])$(id).removeEventListener('change',oldDraw);
 for(const id of ['ipm-metric','bmp-practice','bmp-year','county-labels','water-filter'])$(id).addEventListener('change',()=>draw());
 layer.onchange=()=>{if(layer.value==='counties')metric.value='project_count';else if(layer.value==='backgrounds'&&['none','project_count'].includes(metric.value))metric.value='n_surplus_2017';draw();if(layer.value==='counties'){if(selectedCounty)showCounty(selectedCounty);else detail.innerHTML='<p>Select a county to view its project list and project details.</p>';}else if(layer.value==='plan-projects'){const p=byPlan[$('plan-picker').value];if(p)showPlan(p);else detail.innerHTML='<p>Select a watershed plan to view its information.</p>';}else detail.innerHTML='<p>Select a map feature to view its information.</p>';};
 root.querySelector('details:has(#unlocated-project) summary').textContent='Projects without a county assignment';
