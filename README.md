@@ -4,9 +4,13 @@ Prepared locally for WACI Lab review. **Not uploaded or published.**
 
 ## Open the map
 
-Download `docs/index.html` and open it in a current desktop Chrome or Edge (native gzip DecompressionStream support required). The map is self-contained. External source links require internet. Mobile attachment previews may not execute HTML; local desktop performance tests are not validation on real mobile devices.
+For offline use, download `docs/standalone.html` and open it in a current browser with native gzip DecompressionStream support. It contains all data. External source links require internet. Mobile attachment previews may not execute HTML.
+
+For website hosting, publish the **entire docs directory**, including `assets/`. `docs/index.html` is the lightweight web entry (~0.61 MB): it loads full-resolution HUC12 and impaired-water paths only when selected. These are relative, same-site requests, not third-party tracking. Loaded layers are reused for the current page session. A failed download shows a retry instruction. Opening the web index using a local file URL redirects to `standalone.html`; downloading index.html alone is no longer sufficient for offline use.
 
 Local performance update, 2026-12-06: embedded data uses lossless gzip; HUC12 and impaired-water paths are materialized only when their background is first selected, then retained for reuse. No record, coordinate/path detail, or metric was removed. This local update has not been pushed to GitHub.
+
+Local mobile update, 2026-12-07: county names default ON at all viewport widths; the map remains horizontally scrollable on narrow screens to keep labels legible. Web-only lazy boundary downloads reduce the initial page payload; offline functionality remains in standalone.html. This mobile update has not been uploaded or deployed. Device/network emulation is not real-phone validation.
 
 ## Rebuild
 
@@ -21,7 +25,9 @@ npm run check
 
 ## Contents
 
-- `docs/index.html`: current standalone dashboard, also a potential Pages entry point.
+- `docs/index.html`: lightweight web/Pages entry point.
+- `docs/assets/`: complete on-demand HUC12 and impaired-water boundary paths.
+- `docs/standalone.html`: self-contained offline dashboard.
 - `src/`: editable template, presentation styles, interactions and program filters.
 - `data/dashboard.json.gz`: compressed input snapshot, no personal absolute paths.
 - `scripts/`: portable build and integrity/privacy checks.

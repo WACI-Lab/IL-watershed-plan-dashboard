@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Illinois Section 319 and 604(b) watershed project dashboard",
-  "scripts": {"build": "node scripts/build.mjs", "check": "node scripts/check.mjs"},
+  "scripts": {"build": "node scripts/build-web.mjs", "check": "node scripts/check.mjs"},
   "engines": {"node": ">=18"}
 }
