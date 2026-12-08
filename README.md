@@ -6,7 +6,7 @@ Prepared locally for WACI Lab review. **Not uploaded or published.**
 
 For offline use, download `docs/standalone.html` and open it in a current browser with native gzip DecompressionStream support. It contains all data. External source links require internet. Mobile attachment previews may not execute HTML.
 
-For website hosting, publish the **entire docs directory**, including `assets/`. `docs/index.html` is the lightweight web entry (~0.61 MB): it loads full-resolution HUC12 and impaired-water paths only when selected. These are relative, same-site requests, not third-party tracking. Loaded layers are reused for the current page session. A failed download shows a retry instruction. Opening the web index using a local file URL redirects to `standalone.html`; downloading index.html alone is no longer sufficient for offline use.
+For website hosting, publish the **entire docs directory**, including `assets/`. `docs/index.html` is the lightweight web entry (~0.67 MB): full-resolution HUC12 paths and the N/P annual series load when an export background is first selected; impaired-water paths load separately when needed. These are relative, same-site requests, not third-party tracking. Loaded data are reused for the current page session. A failed download shows a retry instruction. Opening the web index using a local file URL redirects to `standalone.html`; downloading index.html alone is no longer sufficient for offline use. The complete offline file is about 19.02 MB.
 
 Local performance update, 2026-12-06: embedded data uses lossless gzip; HUC12 and impaired-water paths are materialized only when their background is first selected, then retained for reuse. No record, coordinate/path detail, or metric was removed. This local update has not been pushed to GitHub.
 
@@ -36,6 +36,8 @@ npm run check
 
 ## Features
 
+Annual N/P export uses a shared 1980–2020 year selector (default 2020). 1,859 source identifiers are geographically matched; 63 remain in an explicit crosswalk-audit panel without guessed locations. Lake Michigan open water is labeled separately from missing terrestrial data. See DATA_SOURCES.md for evidence and interpretation limits.
+
 319 only / 604(b) only / Combined; county labels; plan details and agreement-number links; county project lists grouped by program; environmental backgrounds and impaired waterbodies. Unlinked plans remain available in Combined. Environmental metrics and the combined grant-award background retain their own stated scope rather than following the program filter.
 
 ## Data snapshot
@@ -44,6 +46,6 @@ npm run check
 
 ## Not included
 
-Backups, caches, temporary previews, extracted raw PDFs, node_modules, account settings, source model input/output files, older presentations and workbooks are excluded. The maintained Excel workbook is not included in this minimal website package; its original local copy is unchanged. No Git repository, remote, automatic deployment, or public license has been created.
+Backups, caches, temporary previews, extracted raw PDFs, node_modules, account settings, unrelated model files, older presentations and workbooks are excluded. The two supplied annual export CSVs and identifier audit are included. The maintained Excel workbook is updated separately and is not included in this minimal website package. No Git repository, remote, automatic deployment, or public license has been created by this local update.
 
 For future hosting, first complete SHARING_REVIEW.md. This package alone does not grant redistribution permission for third-party or unpublished research data.
